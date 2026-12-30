@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Urban Disaster Management System</title>
+
+    <link rel="stylesheet"
+          href="/static/style.css">
+
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+</head>
+
+<body>
+
+    <header>
+        <h1>AI Urban Disaster Management System</h1>
+        <p>Disaster Risk Prediction and Evacuation Support</p>
+    </header>
+
+    <main>
+
+        <!-- FLOOD RISK PREDICTION -->
+
+        <section class="dashboard">
+
+            <h2>Flood Risk Prediction</h2>
+
+            <p>
+                Enter environmental information
+                to predict urban flood risk.
+            </p>
+
+            <form id="predictionForm">
+
+                <label for="rainfall">
+                    Rainfall (mm)
+                </label>
+
+                <input
+                    type="number"
+                    id="rainfall"
+                    min="0"
+                    max="1000"
+                    step="any"
+                    placeholder="Enter rainfall"
+                    required
+                >
+
+                <label for="water">
+                    Water Level (cm)
+                </label>
+
+                <input
+                    type="number"
+                    id="water"
+                    min="0"
+                    step="any"
+                    placeholder="Enter water level"
+                    required
+                >
+
+                <label for="elevation">
+                    Elevation (m)
+                </label>
+
+                <input
+                    type="number"
+                    id="elevation"
+                    step="any"
+                    placeholder="Enter elevation"
+                    required
+                >
+
+                <label for="population">
+                    Population Density
+                </label>
+
+                <input
+                    type="number"
+                    id="population"
+                    min="0"
+                    step="any"
+                    placeholder="Enter population density"
+                    required
+                >
+
+                <button type="submit">
+                    Predict Flood Risk
+                </button>
+
+            </form>
+
+            <div id="result">
+
+                <h3>Prediction Result</h3>
+
+                <p>
+                    Risk:
+                    <span id="risk">-</span>
+                </p>
+
+                <p>
+                    Confidence:
+                    <span id="confidence">-</span>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- LOCATION SEARCH AND INTERACTIVE MAP -->
+
+        <section class="location-section">
+
+            <h2>Location-Based Disaster Monitoring</h2>
+
+            <p>
+                Search any city, village or PIN code
+                to view its location on the map.
+            </p>
+
+            <div class="location-search">
+
+                <input
+                    type="text"
+                    id="locationInput"
+                    placeholder="Enter city, village or PIN code"
+                >
+
+                <button
+                    type="button"
+                    id="searchLocationBtn">
+
+                    Search Location
+
+                </button>
+
+            </div>
+
+            <p id="locationStatus"></p>
+
+            <!-- Interactive Map -->
+
+            <div id="map"
+                 style="height: 450px; width: 100%;">
+
+            </div>
+
+
+            <!-- NEARBY EMERGENCY FACILITIES -->
+
+            <h2>Nearby Emergency Facilities</h2>
+
+            <p>
+                Nearby facilities retrieved from
+                OpenStreetMap.
+            </p>
+
+            <div id="nearbyPlaces">
+
+                Search a location to view nearby facilities.
+
+            </div>
+
+
+            <!-- DISASTER INFORMATION -->
+
+            <h2>Disaster Information</h2>
+
+            <div id="hazardInfo">Search a location to view general
+                disaster hazard categories.
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            AI Urban Disaster Management System
+        </p>
+
+        <p>
+            Academic Project
+        </p>
+
+    </footer>
+
+
+    <!-- Leaflet Map JavaScript -->
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+    </script>
+
+    <!-- Our JavaScript -->
+
+    <script src="/static/script.js"></script>
+
+</body>
+
+</html>
